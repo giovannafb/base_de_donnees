@@ -26,5 +26,16 @@
     "durée d'affichage d'un tarif périmé (s), cache de 10 s": 10.0,
     "octets par événement dans Redis": 38,
     "un an d'historique en mémoire (Go)": 413
+  },
+  "etape 4": {
+    "débit d'écriture (événements par seconde)": 1464,
+    "20 dernières pages d'un client (ms)": 2.002,
+    "requête hors clé avec ALLOW FILTERING (ms)": 180.027,
+    "lecture ONE, 3 nœuds en service": "répond (2.734 ms)",
+    "lecture QUORUM, 3 nœuds en service": "répond (4.13 ms)",
+    "lecture ALL, 3 nœuds en service": "répond (9.544 ms)",
+    "lecture ONE, 2 nœuds en service": "répond (3.132 ms)",
+    "lecture QUORUM, 2 nœuds en service": "répond (6.608 ms)",
+    "lecture ALL, 2 nœuds en service": "ÉCHEC (Unavailable)"
   }
 }
