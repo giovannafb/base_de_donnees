@@ -8,8 +8,8 @@ Pour chaque étape : la mesure obtenue (reprise de `results/mesures.json`), la l
 
 | Étape | Base | Mesure obtenue | Limite constatée | Pourquoi passer à la suivante |
 | --- | --- | --- | --- | --- |
-| 1 | PostgreSQL | | | |
-| 2 | MongoDB | | | |
+| 1 | PostgreSQL | table large : cases vides (%) : 82,1 ; jointures en EAV pour 3 critères : 3 | La variété d'équipements entraîne un grand nombre de cellules vides dans une table large ; en revanche, avec un modèle EAV, il faut plusieurs jointures (et des conversions de type) pour filtrer les critères, ce qui complexifie les requêtes. | MongoDB répond à cette limite en stockant des documents : un seul document regroupe les attributs propres à l'équipement concerné |
+| 2 | MongoDB | location naïve : locations confirmées pour 10 unités : 50 ; location atomique : locations confirmées pour 10 unités : 10 ; lecture d'une fiche, 1 client, p95 (ms) : 1.398 ; lecture d'une fiche, 16 clients, p95 (ms) : 13.014 ; lecture d'une fiche, 16 clients, débit (par s) : 3079 | Avec plus de clients simultanés, la latence (p95) augmente en raison d'une parallélisation limitée et de la concurrence, ce qui crée des processus en attente. | Redis permet d'ajouter un cache en mémoire pour éviter les lectures répétitives des mêmes fiches populaires et gérer efficacement des données éphémères (comme les paniers). |
 | 3 | Redis | | | |
 | 4 | Cassandra | | | |
 | 5 | Neo4j | | | |
